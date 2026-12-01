@@ -10,8 +10,8 @@
     {
       "repository": "kittycrow-kittyx/baguette",
       "path": "baguette",
-      "commit": "6358889e2f63cbfc29b161b23454ce6e6301da9a",
-      "tag": "v1.0.1"
+      "commit": "52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc",
+      "tag": "candidate"
     }
   ]
 }
