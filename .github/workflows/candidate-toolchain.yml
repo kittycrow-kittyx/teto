@@ -34,11 +34,16 @@ jobs:
           bun install --cwd candidate-bake --frozen-lockfile
       - name: Stage exact Thistle source and candidate transpiler
         run: |
-          mkdir -p build/upstream
+          mkdir -p build/upstream/baguette
           cp -R thistle build/upstream/thistle
           cp -R candidate-baguette/. build/upstream/baguette/
           rm -rf build/upstream/baguette/bake
-          cp -R candidate-bake build/upstream/baguette/bake
+          mkdir -p build/upstream/baguette/bake
+          cp -R candidate-bake/. build/upstream/baguette/bake/
+          git -C baguette fetch origin 52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc
+          git -C baguette checkout --detach 52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc
+          git -C baguette/bake fetch origin fc7c38440594bc71e988ba514a8c4c58d1b19364
+          git -C baguette/bake checkout --detach fc7c38440594bc71e988ba514a8c4c58d1b19364
           printf '%s\n' "$(git -C thistle rev-parse HEAD)" > build/upstream/thistle/RELEASE_COMMIT
           printf '%s\n' 52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc > build/upstream/baguette/RELEASE_COMMIT
           printf '%s\n' fc7c38440594bc71e988ba514a8c4c58d1b19364 > build/upstream/baguette/bake/RELEASE_COMMIT
