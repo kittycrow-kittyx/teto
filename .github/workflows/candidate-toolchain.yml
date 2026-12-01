@@ -1,0 +1,57 @@
+name: Candidate Bake and Baguette full Teto graph
+on:
+  push:
+    branches: [test/candidate-bake-baguette-full-graph]
+permissions:
+  contents: read
+jobs:
+  full-graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/checkout@v5
+        with:
+          repository: kittycrow-kittyx/baguette
+          ref: 52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc
+          path: candidate-baguette
+          submodules: recursive
+      - uses: actions/checkout@v5
+        with:
+          repository: kittycrow-kittyx/bake
+          ref: fc7c38440594bc71e988ba514a8c4c58d1b19364
+          path: candidate-bake
+          submodules: recursive
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install Teto and candidate toolchain
+        run: |
+          bun install --no-save
+          bun install --cwd candidate-baguette --frozen-lockfile
+          bun install --cwd candidate-bake --frozen-lockfile
+      - name: Stage exact Thistle source and candidate transpiler
+        run: |
+          mkdir -p build/upstream
+          cp -R thistle build/upstream/thistle
+          cp -R candidate-baguette/. build/upstream/baguette/
+          rm -rf build/upstream/baguette/bake
+          cp -R candidate-bake build/upstream/baguette/bake
+          printf '%s\n' "$(git -C thistle rev-parse HEAD)" > build/upstream/thistle/RELEASE_COMMIT
+          printf '%s\n' 52ef4a51f2e3a6012f7bcc3c6a6c58b97165c5fc > build/upstream/baguette/RELEASE_COMMIT
+          printf '%s\n' fc7c38440594bc71e988ba514a8c4c58d1b19364 > build/upstream/baguette/bake/RELEASE_COMMIT
+          bun install --cwd build/upstream/baguette --frozen-lockfile
+          bun install --cwd build/upstream/baguette/bake --frozen-lockfile
+      - name: Transpile the complete Teto kernel graph
+        run: |
+          bash scripts/regenerate.sh --source-only
+          test -s src/baseline/layout.json
+          test -s src/threaded/layout.json
+      - name: Compile and verify both WASM variants
+        run: |
+          bun run guards
+          bash scripts/build.sh type-check
+          bash scripts/build.sh link
+          bash scripts/build.sh compile
+          bash scripts/build.sh verify
