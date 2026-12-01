@@ -1,4 +1,5 @@
 name: Candidate Bake and Baguette full Teto graph
+# Trigger candidate validation on branch update.
 on:
   push:
     branches: [test/candidate-bake-baguette-full-graph]
