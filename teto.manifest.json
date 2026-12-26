@@ -2,7 +2,7 @@
   "schema": 3,
   "name": "Teto",
   "transpiler": "Baguette",
-  "transpilerVersion": "1.0.1",
+  "transpilerVersion": "1.0.2",
   "executionModel": "ahead-of-time-native-webassembly",
   "javascriptInGeneratedModule": false,
   "javascriptVirtualMachine": false,
@@ -146,7 +146,7 @@
   },
   "compiler": {
     "frontend": "TypeScript 5.9.3 semantic checker and module resolver",
-    "lowering": "Baguette 1.0.1 symbol-safe whole-program lowering",
+    "lowering": "Baguette 1.0.2 symbol-safe whole-program lowering",
     "inferredTypeMaterialisation": true,
     "moduleFeatures": [
       "named and default imports",
@@ -554,7 +554,7 @@
   },
   "toolchain": {
     "Thistle": "5338d14b4ecb974ce56c4d13900ba34962a32093",
-    "Bake": "30f7c767584737bf001d2f99b7d303b809bb4f0f",
-    "Baguette": "6358889e2f63cbfc29b161b23454ce6e6301da9a"
+    "Bake": "9e323d67b08cdcf75cc82f6364c650a75a52ae0d",
+    "Baguette": "2f0dd3864c9121a6720ab1a476814778d3e106e8"
   }
 }
