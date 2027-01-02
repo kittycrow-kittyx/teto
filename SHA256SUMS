@@ -1,4 +1,4 @@
-349c8d1eda2ef1fa12abbbceaa280cd39b7bda91ec183f31b2d6ac4af9fe3d34  abi/host-interface.d.ts
+17b8a82dd09754e9b8fcdc304f9f170e2318c6f525571fca754f3feed5629ce7  abi/host-interface.d.ts
 d6d935ddf109aa64035c3cf624a633736bfb3a21f24f4f5dd3c274c30be63e46  src/baseline/core/native-types.wat
 1c6999634bc38b9a8707320c885aceebc2de01ffdd68851af0e921bd2aefa2fb  src/baseline/core/rv64-arithmetic.wat
 8a12073f890af8471218fa804421bd425022de4c4f62022c5eed0c43e36cf756  src/baseline/core/rv64-branch.wat
@@ -43,4 +43,4 @@ ebcf8fc442fd4f9ae1a71d9ce8d6b23ca3d7e4bb312e5c862cc2909978a71a5a  src/threaded/n
 d6d935ddf109aa64035c3cf624a633736bfb3a21f24f4f5dd3c274c30be63e46  src/threaded/native/word.wat
 d6d935ddf109aa64035c3cf624a633736bfb3a21f24f4f5dd3c274c30be63e46  src/threaded/runtime.wat
 1893503b6dd8e56418ae22747983b5ccd59187a7d02f9daddb1fc94aa856b389  src/threaded/vm/rv64-immediate.wat
-30a5d7db2a8d314db69ef722829ae2d9cf04d00967c2e425750f9afbcff71c91  teto.manifest.json
+e39310c0807314e80442ff3e083a1eda83241c6e47e987ac758dd69cdab80e6e  teto.manifest.json
